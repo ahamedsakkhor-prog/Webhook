@@ -1,0 +1,293 @@
+{
+  "name": "Webhook to Gmail",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "=POST",
+        "path": "send-email",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -272,
+        -336
+      ],
+      "id": "4b3c0dd2-c922-45ff-a65d-f4c2a1e9ca1c",
+      "name": "Webhook",
+      "webhookId": "f93468e9-bb75-4113-91ff-c12b71e3d7e6"
+    },
+    {
+      "parameters": {
+        "sendTo": "asadsaleh385@gmail.com",
+        "subject": "=Quick question for {{ $('Webhook').item.json.body.data.fields[0].value }} ",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -336
+      ],
+      "id": "e20ad4c0-ca95-4386-8370-bb0bd8565c7e",
+      "name": "Send a message",
+      "webhookId": "db810a42-04c6-4cac-8b13-30b4ad1d10b8",
+      "notesInFlow": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "eiZLD0Y22YKr1HwT",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a senior lead generation specialist for a high-end marketing agency.\nA new lead just filled out our inquiry form.\nLead Name: {{ $json.Name }}\nBusiness Type: {{ $json.Agency }}\nWrite a personal, 1-to-1 email to this lead.\nMention their specific business type immediately so they know this isn't a blast email.\nMention one specific pain point that businesses in that industry usually face (e.g., getting more appointments or consistent leads).\nAsk for a casual 10-minute chat to show how we solve that.\nRules:\nKeep it under 60 words.\nBe punchy and casual, not stiff.\nDo not use a subject line in the body.\nSign it 'Tanvir'.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        176,
+        -336
+      ],
+      "id": "4ca06da7-0583-441b-a333-6d069652f1e4",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1sVYRklSQVzSxQIHicX5h3YPCdE2ptU9vp-andXEKmQM",
+          "mode": "list",
+          "cachedResultName": "Lead Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sVYRklSQVzSxQIHicX5h3YPCdE2ptU9vp-andXEKmQM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1sVYRklSQVzSxQIHicX5h3YPCdE2ptU9vp-andXEKmQM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.body.data.fields[0].value }}",
+            "Agency": "={{ $json.body.data.fields[1].value }}",
+            "Email": "={{ $json.body.data.fields[2].value }}",
+            "Status": "New",
+            "Date": "={{$now }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Agency",
+              "displayName": "Agency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "params",
+              "displayName": "params",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "webhookUrl",
+              "displayName": "webhookUrl",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "executionMode",
+              "displayName": "executionMode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -48,
+        -336
+      ],
+      "id": "a939a75a-9c10-4c68-b255-a6e48bb92e0a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Pm4ifSWgNRDYXkw4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -112
+      ],
+      "id": "56b07748-e19f-451c-9b1b-5a20dd01e60b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rSxDg0y4R3afcdq9",
+          "name": "Google Gemini(PaLM) Api account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a924f87b-7a8c-45b4-8d16-499dd8db638e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "31d70cee3a1321d9e4c27ffa3b374899528c76482400f2c3fcc2cdba6085b059"
+  },
+  "id": "-g2ycTs9aqH6f2J7J9Sbw",
+  "tags": []
+}
